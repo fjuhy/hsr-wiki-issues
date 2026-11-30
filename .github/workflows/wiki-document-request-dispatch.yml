@@ -9,6 +9,12 @@ permissions:
   issues: write
   contents: read
 
+# Public repo: hosted minutes are free. Concurrency cancels overlapping
+# opened/edited/labeled bursts on the same issue.
+concurrency:
+  group: wiki-document-request-dispatch-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   dispatch:
     if: github.event_name == 'issues' && (contains(join(github.event.issue.labels.*.name, ','), 'document-request') || startsWith(github.event.issue.title, '[문서 요청]'))
