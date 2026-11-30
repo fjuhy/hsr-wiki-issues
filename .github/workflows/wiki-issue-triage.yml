@@ -9,6 +9,12 @@ permissions:
   issues: write
   contents: read
 
+# Public repo: hosted minutes are free. Concurrency cancels overlapping
+# opened/edited/labeled bursts on the same issue.
+concurrency:
+  group: wiki-issue-triage-${{ github.event.issue.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   triage:
     runs-on: ubuntu-latest
